@@ -36,7 +36,7 @@
             <?php if ($app_state === 'selection'): ?>
                 <section class="selection-section">
                     <p class="lead text-muted text-center mb-4"><?= htmlspecialchars($selection_explanation) ?></p>
-                    <form method="POST" action="/">
+                    <form method="POST" action="">
                         <div class="row">
                         <?php foreach($selectableValues as $value): 
                             $valueId = 'check_' . htmlspecialchars(preg_replace('/[^a-zA-Z0-9]/', '', $value));

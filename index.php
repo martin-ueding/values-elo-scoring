@@ -78,7 +78,7 @@ $allValuesFromJson = json_decode(file_get_contents($values_file), true);
 if (isset($_GET['action']) && $_GET['action'] === 'reset') {
     unset($_SESSION['selected_values']);
     unset($_SESSION['matches']);
-    header('Location: /');
+    header('Location: .');
     exit;
 }
 
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['values'])) {
     $selected = array_intersect($allValuesFromJson, $_POST['values']);
     $_SESSION['selected_values'] = array_values($selected); // Re-index the array
     $_SESSION['matches'] = []; // Reset matches for the new selection
-    header('Location: /'); // Redirect to avoid form re-submission
+    header('Location: .'); // Redirect to avoid form re-submission
     exit;
 }
 
@@ -114,7 +114,7 @@ if ($app_state === 'selection') {
             $_SESSION['matches'][] = [$winner, $loser];
         }
         
-        header('Location: /');
+        header('Location: .');
         exit;
     }
 
